@@ -68,14 +68,15 @@ Make sure the following are installed on your system:
 5. Run the command for composer:
 
    ```php
-       composer install
-       composer dump-autoload
+        cd backend
+        composer install
+        composer dump-autoload
    ```
 
 6. Run the database seeder to create tables and insert sample data:
+
    ```php
-   cd backend
-   php seeder.php
+    php seeder.php
    ```
 
 This will:

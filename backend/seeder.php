@@ -1,7 +1,9 @@
 <?php
 declare(strict_types=1);
 
-require_once __DIR__ . '/src/core/Database.php';
+require __DIR__ . '/vendor/autoload.php';
+
+use Harshmall\Backend\Core\Database;
 
 $db = new Database();
 $conn = $db->connect(true); // true = create DB if not exists

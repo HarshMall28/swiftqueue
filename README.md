@@ -65,7 +65,14 @@ Make sure the following are installed on your system:
      'DB_USER' => 'root',     // or your new MySQL user
      'DB_PASS' => '',         // your MySQL password
    ```
-5. Run the database seeder to create tables and insert sample data:
+5. Run the command for composer:
+
+   ```php
+       composer install
+       composer dump-autoload
+   ```
+
+6. Run the database seeder to create tables and insert sample data:
    ```php
    cd backend
    php seeder.php

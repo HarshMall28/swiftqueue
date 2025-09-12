@@ -1,7 +1,10 @@
 <?php
+
 declare(strict_types=1);
 
-$allowed_origin = "http://localhost:5173"; // your React app
+// Middleware for handling CORS headers and preflight requests.
+
+$allowed_origin = "http://localhost:5173"; 
 
 header("Access-Control-Allow-Origin: $allowed_origin");
 header("Access-Control-Allow-Credentials: true");

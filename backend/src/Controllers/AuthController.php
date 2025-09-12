@@ -3,10 +3,12 @@
 declare(strict_types=1);
 
 namespace Harshmall\Backend\Controllers;
-
 use Harshmall\Backend\Models\User;
-
 use PDO;
+
+/**
+ * Manages user authentication: register, login, logout, and session checks.
+ */
 
 class AuthController {
     private User $user;

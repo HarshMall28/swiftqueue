@@ -2,6 +2,12 @@
 
 declare(strict_types=1);
 
+/**
+ * Application entry point.
+ * Boots the backend by loading Composer autoloader, middleware, routes, 
+ * and dispatching incoming HTTP requests.
+ */
+
 header("Content-Type: application/json"); // Always return JSON
 require __DIR__ . '/../vendor/autoload.php';
 

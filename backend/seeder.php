@@ -2,11 +2,14 @@
 declare(strict_types=1);
 
 require __DIR__ . '/vendor/autoload.php';
-
 use Harshmall\Backend\Core\Database;
 
+/**
+ * Seeder script to create tables and insert sample data for testing.
+ */
+
 $db = new Database();
-$conn = $db->connect(true); // true = create DB if not exists
+$conn = $db->connect(true); 
 
 // Create courses table
 $conn->exec("
@@ -31,7 +34,7 @@ CREATE TABLE IF NOT EXISTS users (
 ) ENGINE=InnoDB;
 ");
 
-// Clear old courses (demo only)
+// Clear old courses 
 $conn->exec("TRUNCATE TABLE courses");
 
 $dummyCourses = [

@@ -2,13 +2,14 @@
 declare(strict_types=1);
 
 namespace Harshmall\Backend;
-
 use Harshmall\Backend\Core\Router;
 use Harshmall\Backend\Controllers\AuthController;
 use Harshmall\Backend\Controllers\CourseController;
-
 require_once __DIR__ . '/middleware/cors.php';
 
+/**
+ * Defines all application routes and maps them to controllers.
+ */
 
 $router = new Router();
 

@@ -1,9 +1,14 @@
 <?php
-declare(strict_types=1);
-namespace Harshmall\Backend\Models;
 
+declare(strict_types=1);
+
+namespace Harshmall\Backend\Models;
 use PDO;
 use PDOException;
+
+/**
+ * User model for interacting with the users table (register/login).
+ */
 
 class User {
     private PDO $conn;

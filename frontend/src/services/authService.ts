@@ -1,6 +1,7 @@
 import axios from "axios";
 
-const BASE_URL = "http://localhost:8000"; // backend entry point (index.php)
+// backend entry point (index.php)
+const BASE_URL = "http://localhost:8000";
 
 export const loginUser = async (email: string, password: string) => {
   const res = await axios.post(

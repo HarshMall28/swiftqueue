@@ -1,10 +1,12 @@
 <?php
 declare(strict_types=1);
 
-
 namespace Harshmall\Backend\Core;
-
 use Harshmall\Backend\Core\Database;
+
+/**
+ *  Router for mapping HTTP requests to controller actions.
+ */
 
 class Router {
     private $routes = [];

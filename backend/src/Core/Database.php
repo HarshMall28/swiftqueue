@@ -2,9 +2,12 @@
 declare(strict_types=1);
 
 namespace Harshmall\Backend\Core;
-
 use PDO;
 use PDOException;
+
+/**
+ * Handles MySQL connection setup using PDO and project configuration.
+ */
 
 class Database {
     private PDO $conn;

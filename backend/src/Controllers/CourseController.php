@@ -2,9 +2,12 @@
 declare(strict_types=1);
 
 namespace Harshmall\Backend\Controllers;
-
 use Harshmall\Backend\Models\Course;
 use PDO;
+
+/**
+ * Handles course CRUD operations with authentication checks.
+ */
 
 class CourseController {
     private Course $course;

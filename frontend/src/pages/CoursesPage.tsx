@@ -13,7 +13,7 @@ import type { Course } from "../types/course";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { useNavigate } from "react-router-dom";
-import useDebounce from "../hooks/useDebounce"; // <-- import hook
+import useDebounce from "../hooks/useDebounce";
 
 export default function CoursesPage() {
   const [courses, setCourses] = useState<Course[]>([]);

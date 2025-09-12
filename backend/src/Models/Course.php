@@ -1,8 +1,14 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Harshmall\Backend\Models;
 use PDO;
+
+/**
+ * Course model for interacting with the courses table (CRUD).
+ */
+
 class Course {
     private $conn;
     private $table = "courses";

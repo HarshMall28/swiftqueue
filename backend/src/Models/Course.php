@@ -1,4 +1,8 @@
 <?php
+declare(strict_types=1);
+
+namespace Harshmall\Backend\Models;
+use PDO;
 class Course {
     private $conn;
     private $table = "courses";
@@ -23,7 +27,12 @@ class Course {
         ":start_datetime" => $data['start_datetime'],
         ":end_datetime" => $data['end_datetime'],
     ]);
-    return $this->conn->lastInsertId(); // return the ID
+    $id = $this->conn->lastInsertId();
+    if ($id === false) {
+        throw new \RuntimeException("Failed to get last insert ID");
+    }
+    return (int) $id;
+    
 }
 
 

@@ -1,12 +1,13 @@
 <?php
-require_once "core/Database.php";
+declare(strict_types=1);
 
-// Connect to DB and create DB if needed
+require_once __DIR__ . '/src/core/Database.php';
+
 $db = new Database();
-$conn = $db->connect(true); // `true` → create DB if not exists
+$conn = $db->connect(true); // true = create DB if not exists
 
-// 1. Create `courses` table
-$createTableSQL = "
+// Create courses table
+$conn->exec("
 CREATE TABLE IF NOT EXISTS courses (
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
@@ -15,38 +16,10 @@ CREATE TABLE IF NOT EXISTS courses (
     end_datetime DATETIME NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
-";
+");
 
-try {
-    $conn->exec($createTableSQL);
-    echo "Courses table ready.\n";
-} catch (PDOException $e) {
-    die("Table creation failed: " . $e->getMessage());
-}
-
-// 2. Insert sample data
-$dummyCourses = [
-    ["React Basics", "active", "2025-09-15 09:00:00", "2025-09-15 12:00:00"],
-    ["Cybersecurity 101", "inactive", "2025-09-18 14:00:00", "2025-09-18 17:00:00"],
-    ["PHP for Beginners", "active", "2025-09-20 10:00:00", "2025-09-20 13:00:00"],
-    ["Intro to Cloud", "active", "2025-09-22 11:00:00", "2025-09-22 14:00:00"],
-    ["Laravel Bootcamp", "inactive", "2025-09-25 15:00:00", "2025-09-25 18:00:00"]
-];
-
-try {
-    $stmt = $conn->prepare("INSERT INTO courses (name, status, start_datetime, end_datetime) VALUES (?, ?, ?, ?)");
-
-    foreach ($dummyCourses as $course) {
-        $stmt->execute($course);
-    }
-
-    echo "Dummy data inserted.\n";
-} catch (PDOException $e) {
-    die("Seeding failed: " . $e->getMessage());
-}
-
-// 3. Create users table if not exists
-$createUsersTableSQL = "
+// Create users table
+$conn->exec("
 CREATE TABLE IF NOT EXISTS users (
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
@@ -54,29 +27,50 @@ CREATE TABLE IF NOT EXISTS users (
     password VARCHAR(255) NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
-";
+");
 
-try {
-    $conn->exec($createUsersTableSQL);
-    echo "Users table ready.\n";
-} catch (PDOException $e) {
-    die("Users table creation failed: " . $e->getMessage());
+// Clear old courses (demo only)
+$conn->exec("TRUNCATE TABLE courses");
+
+$dummyCourses = [
+    ["Mathematics for Engineers", "active", "2025-09-15 09:00:00", "2025-09-15 11:00:00"],
+    ["Introduction to Physics", "active", "2025-09-16 10:00:00", "2025-09-16 12:00:00"],
+    ["Chemistry Basics", "inactive", "2025-09-17 13:00:00", "2025-09-17 15:00:00"],
+    ["History of Modern Europe", "active", "2025-09-18 09:00:00", "2025-09-18 11:00:00"],
+    ["English Literature", "active", "2025-09-19 14:00:00", "2025-09-19 16:00:00"],
+    ["Computer Science Fundamentals", "active", "2025-09-20 10:00:00", "2025-09-20 13:00:00"],
+    ["Cybersecurity Basics", "inactive", "2025-09-21 12:00:00", "2025-09-21 15:00:00"],
+    ["Art & Design Workshop", "active", "2025-09-22 09:30:00", "2025-09-22 11:30:00"],
+    ["Biology Lab Practices", "active", "2025-09-23 13:00:00", "2025-09-23 15:00:00"],
+    ["Economics and Finance", "inactive", "2025-09-24 11:00:00", "2025-09-24 13:00:00"],
+    ["Data Structures & Algorithms", "active", "2025-09-26 09:00:00", "2025-09-26 12:00:00"],
+    ["Machine Learning Basics", "inactive", "2025-09-27 10:00:00", "2025-09-27 13:00:00"],
+    ["Artificial Intelligence Fundamentals", "active", "2025-09-28 14:00:00", "2025-09-28 17:00:00"],
+    ["Database Systems", "active", "2025-09-29 09:30:00", "2025-09-29 11:30:00"],
+    ["Operating Systems Concepts", "inactive", "2025-09-30 15:00:00", "2025-09-30 18:00:00"],
+    ["Software Engineering Principles", "active", "2025-10-01 10:00:00", "2025-10-01 13:00:00"],
+    ["Business Management 101", "active", "2025-10-02 09:00:00", "2025-10-02 11:00:00"],
+    ["Environmental Science", "inactive", "2025-10-03 14:00:00", "2025-10-03 16:00:00"],
+    ["Psychology of Learning", "active", "2025-10-04 12:00:00", "2025-10-04 14:00:00"],
+    ["Statistics for Data Science", "active", "2025-10-05 09:00:00", "2025-10-05 12:00:00"]
+];
+
+$stmt = $conn->prepare("INSERT INTO courses (name, status, start_datetime, end_datetime) VALUES (?, ?, ?, ?)");
+foreach ($dummyCourses as $course) {
+    $stmt->execute($course);
 }
+echo "Dummy courses inserted.\n";
 
-// 4. Insert default admin user (if not exists)
+// Default admin
 $defaultEmail = "admin@admin.com";
 $checkUserStmt = $conn->prepare("SELECT id FROM users WHERE email = ?");
 $checkUserStmt->execute([$defaultEmail]);
 
 if ($checkUserStmt->rowCount() === 0) {
     $hashedPassword = password_hash("admin123", PASSWORD_DEFAULT);
-
-    $insertUserStmt = $conn->prepare(
-        "INSERT INTO users (name, email, password) VALUES (?, ?, ?)"
-    );
-
-    $insertUserStmt->execute(["Admin", $defaultEmail, $hashedPassword]);
-    echo "Default admin user created: $defaultEmail / admin123\n";
+    $conn->prepare("INSERT INTO users (name, email, password) VALUES (?, ?, ?)")
+         ->execute(["Admin", $defaultEmail, $hashedPassword]);
+    echo "Default admin created: $defaultEmail / admin123\n";
 } else {
-    echo "Admin user already exists. Skipping insert.\n";
+    echo "Admin already exists.\n";
 }

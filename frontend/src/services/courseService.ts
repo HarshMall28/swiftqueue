@@ -1,15 +1,19 @@
 import axios from "axios";
-import type { Course } from "../types/course"; // your Course interface
+import type { Course } from "../types/course";
 
-const BASE_URL = "http://localhost:8000/routes";
+const BASE_URL = "http://localhost:8000";
 
 export const fetchCourses = async (): Promise<Course[]> => {
-  const response = await axios.get(`${BASE_URL}/get.php`);
+  const response = await axios.get(`${BASE_URL}/courses`, {
+    withCredentials: true,
+  });
   return response.data;
 };
 
 export const createCourse = async (data: Omit<Course, "id">) => {
-  const response = await axios.post(`${BASE_URL}/create.php`, data);
+  const response = await axios.post(`${BASE_URL}/courses`, data, {
+    withCredentials: true,
+  });
   return response.data;
 };
 
@@ -18,15 +22,18 @@ export const updateCourse = async (
   data: Omit<Course, "id">
 ) => {
   const response = await axios.put(
-    `${BASE_URL}/update.php?id=${id}`,
-    data
+    `${BASE_URL}/courses/${id}`,
+    data,
+    {
+      withCredentials: true,
+    }
   );
   return response.data;
 };
 
 export const deleteCourse = async (id: number) => {
-  const response = await axios.delete(
-    `${BASE_URL}/delete.php?id=${id}`
-  );
+  const response = await axios.delete(`${BASE_URL}/courses/${id}`, {
+    withCredentials: true,
+  });
   return response.data;
 };

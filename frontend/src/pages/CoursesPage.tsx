@@ -13,10 +13,14 @@ import type { Course } from "../types/course";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { useNavigate } from "react-router-dom";
+import useDebounce from "../hooks/useDebounce"; // <-- import hook
 
 export default function CoursesPage() {
   const [courses, setCourses] = useState<Course[]>([]);
   const [filter, setFilter] = useState("");
+  const [search, setSearch] = useState("");
+  const debouncedSearch = useDebounce(search, 300); // wait 300ms
+
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingCourse, setEditingCourse] = useState<Course | null>(
     null
@@ -35,9 +39,14 @@ export default function CoursesPage() {
     loadCourses();
   }, []);
 
-  const filteredCourses = filter
-    ? courses.filter((c) => c.status === filter)
-    : courses;
+  // Apply both filter and search
+  const filteredCourses = courses.filter((c) => {
+    const matchesFilter = filter ? c.status === filter : true;
+    const matchesSearch = debouncedSearch
+      ? c.name.toLowerCase().includes(debouncedSearch.toLowerCase())
+      : true;
+    return matchesFilter && matchesSearch;
+  });
 
   const handleAdd = () => {
     setEditingCourse(null);
@@ -97,8 +106,19 @@ export default function CoursesPage() {
       <main className="flex-1 px-4 sm:px-6 lg:px-8 py-10">
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col sm:flex-row justify-between items-center gap-4 mb-6">
-            <FilterDropdown value={filter} onChange={setFilter} />
+            {/* Left side: Filter + Search */}
+            <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
+              <FilterDropdown value={filter} onChange={setFilter} />
+              <input
+                type="text"
+                placeholder="Search courses..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                className="border border-gray-300 rounded-md px-3 py-2 text-sm w-full sm:w-64 h-10"
+              />
+            </div>
 
+            {/* Right side: Add + Logout */}
             <div className="flex items-center gap-3">
               <button
                 onClick={handleAdd}
@@ -108,7 +128,7 @@ export default function CoursesPage() {
               </button>
               <button
                 onClick={handleLogout}
-                className="bg-gray-200 text-gray-800 px-4 py-2 rounded-md text-sm hover:bg-gray-300"
+                className="bg-red-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-1 transition"
               >
                 Logout
               </button>

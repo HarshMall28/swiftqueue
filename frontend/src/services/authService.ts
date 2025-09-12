@@ -1,10 +1,10 @@
 import axios from "axios";
 
-const BASE_URL = "http://localhost:8000/routes/user";
+const BASE_URL = "http://localhost:8000"; // backend entry point (index.php)
 
 export const loginUser = async (email: string, password: string) => {
   const res = await axios.post(
-    `${BASE_URL}/login.php`,
+    `${BASE_URL}/login`,
     { email, password },
     { withCredentials: true }
   );
@@ -17,7 +17,7 @@ export const registerUser = async (
   password: string
 ) => {
   const res = await axios.post(
-    `${BASE_URL}/register.php`,
+    `${BASE_URL}/register`,
     { name, email, password },
     { withCredentials: true }
   );
@@ -26,7 +26,7 @@ export const registerUser = async (
 
 export const logoutUser = async () => {
   const res = await axios.post(
-    `${BASE_URL}/logout.php`,
+    `${BASE_URL}/logout`,
     {},
     { withCredentials: true }
   );
@@ -34,7 +34,7 @@ export const logoutUser = async () => {
 };
 
 export const checkAuth = async () => {
-  const res = await axios.get(`${BASE_URL}/check.php`, {
+  const res = await axios.get(`${BASE_URL}/check`, {
     withCredentials: true,
   });
   return res.data;

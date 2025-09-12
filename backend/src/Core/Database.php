@@ -1,13 +1,26 @@
 <?php
-class Database {
-    private $conn;
+declare(strict_types=1);
 
-    public function __construct(
-        private string $host = "localhost",
-        private string $db_name = "swiftqueue",
-        private string $username = "swift",
-        private string $password = "swift"
-    ) {}
+namespace Harshmall\Backend\Core;
+
+use PDO;
+use PDOException;
+
+class Database {
+    private PDO $conn;
+    private string $host;
+    private string $db_name;
+    private string $username;
+    private string $password;
+
+    public function __construct() {
+        $config = require __DIR__ . '/../../config.php';
+        $this->host = $config['DB_HOST'];
+        $this->db_name = $config['DB_NAME'];
+        $this->username = $config['DB_USER'];
+        $this->password = $config['DB_PASS'];
+
+    }
 
     public function connect(bool $createDbIfNotExists = false): PDO {
         try {

@@ -1,0 +1,9 @@
+{
+    "name": "harshmall/backend",
+    "autoload": {
+        "psr-4": {
+            "Harshmall\\Backend\\": "src/"
+        }
+    },
+    "require": {}
+}

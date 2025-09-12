@@ -11,7 +11,7 @@ export default function FilterDropdown({ value, onChange }: Props) {
         value={value}
         onChange={(e) => onChange(e.target.value)}
       >
-        <option value="">All Statuses</option>
+        <option value="">All Status</option>
         <option value="active">Active</option>
         <option value="inactive">Inactive</option>
       </select>
